@@ -5,8 +5,16 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:HappyDolphin"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Logon" Height="350" Width="300">
     <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="Images/Background.png" Stretch="Fill"/>
+        </Grid.Background>
+        <Label Content="Brugernavn:" HorizontalAlignment="Center" Margin="0,29,0,0" VerticalAlignment="Top" FontSize="25"/>
+        <TextBox x:Name="BrugerNavnTextBox" HorizontalAlignment="Center" Margin="0,77,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="142" Height="38" Background="Transparent" FontSize="25"/>
+        <Label Content="Adgangskode:" HorizontalAlignment="Center" Margin="0,124,0,0" VerticalAlignment="Top" FontSize="25"/>
+        <TextBox x:Name="AdgangskodeTextBox" HorizontalAlignment="Center" Margin="0,183,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="142" Height="38" Background="Transparent" FontSize="25"/>
+        <Button Content="Log På" HorizontalAlignment="Center" Margin="0,253,0,0" VerticalAlignment="Top" Height="54" Width="142" FontSize="25" Background="Transparent"/>
 
     </Grid>
 </Window>
