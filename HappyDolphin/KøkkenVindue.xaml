@@ -7,6 +7,10 @@
         mc:Ignorable="d"
         Title="Køkken" Height="450" Width="800">
     <Grid>
-        
+        <Grid.Background>
+            <ImageBrush ImageSource="/Images/Background.png" Stretch="Fill"/>
+        </Grid.Background>
+        <ListBox d:ItemsSource="{d:SampleData ItemCount=5}" Margin="10,77,10,10" Background="Transparent"/>
+        <Button x:Name="LogUdKnap" Content="Log Ud" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Background="Transparent" Height="62" Width="188" Click="LogUdKnap_Click"/>
     </Grid>
 </Window>

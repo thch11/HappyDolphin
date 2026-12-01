@@ -7,6 +7,18 @@
         mc:Ignorable="d"
         Title="Kunde" Height="450" Width="800">
     <Grid>
-        
+        <Grid.Background>
+            <ImageBrush ImageSource="/Images/Background.png" Stretch="Fill"/>
+        </Grid.Background>
+        <Ellipse Width="250" Height="250">
+            <Ellipse.Fill>
+                <ImageBrush ImageSource="/Images/HappyDolphin.jpg" Stretch="UniformToFill"/>
+            </Ellipse.Fill>
+        </Ellipse>
+        <Button x:Name="AfslutBordKnap" Content="Afslut Bord" HorizontalAlignment="Left" Margin="708,10,0,0" VerticalAlignment="Top" Background="Transparent" Height="19" Width="82" Click="AfslutBordKnap_Click"/>
+        <StackPanel x:Name="MenuStackPanel" HorizontalAlignment="Center" Margin="0,34,0,10" Width="780" />
+        <CheckBox x:Name="VegetariskTjekBoks" Content="Vegetarisk" HorizontalAlignment="Left" Margin="10,8,0,0" VerticalAlignment="Top"/>
+        <CheckBox x:Name="UdenFiskTjekBoks" Content="Uden Fisk" HorizontalAlignment="Left" Margin="108,8,0,0" VerticalAlignment="Top"/>
+
     </Grid>
 </Window>

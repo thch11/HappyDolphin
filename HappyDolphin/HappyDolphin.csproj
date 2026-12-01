@@ -10,14 +10,22 @@
 
   <ItemGroup>
     <None Remove="Images\Background.png" />
+    <None Remove="Images\HappyDolphin.jpg" />
     <None Remove="Images\Logo.png" />
+    <None Remove="Images\LogoTransparentBackground.png" />
   </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Images\Background.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Images\HappyDolphin.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Images\Logo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\LogoTransparentBackground.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>

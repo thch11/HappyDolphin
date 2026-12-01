@@ -21,5 +21,11 @@ namespace HappyDolphin
         {
             InitializeComponent();
         }
+        private void AfslutBordKnap_Click(object sender, RoutedEventArgs e)
+        {
+            StartVindue startVindue = new StartVindue();
+            startVindue.Show();
+            this.Close();
+        }
     }
 }
