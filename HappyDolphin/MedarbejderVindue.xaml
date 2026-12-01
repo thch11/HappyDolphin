@@ -1,0 +1,20 @@
+﻿<Window x:Class="HappyDolphin.MedarbejderVindue"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HappyDolphin"
+        mc:Ignorable="d"
+        Title="Medarbejder" Height="350" Width="400">
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="Images/Background.png" Stretch="Fill"/>
+        </Grid.Background>
+        <ComboBox x:Name="BordDropBoks" HorizontalAlignment="Center" Margin="0,54,0,0" VerticalAlignment="Top" Width="292" Height="48" Background="Transparent" FontSize="22"/>
+        <Button x:Name="ReserverBordKnap" Content="Reserver Bord" HorizontalAlignment="Left" Margin="54,0,0,0" VerticalAlignment="Center" RenderTransformOrigin="0.373,0.247" Height="82" Width="135" FontSize="20" Background="Transparent" Click="ReserverBordKnap_Click"/>
+        <Button x:Name="BetalBord" Content="Betal Bord" HorizontalAlignment="Left" Margin="212,0,0,0" VerticalAlignment="Center" Height="82" Width="134" FontSize="20" Background="Transparent"/>
+        <Button x:Name="KøkkenOversigtKnap" Content="Køkkenoversigt" HorizontalAlignment="Center" Margin="0,243,0,0" VerticalAlignment="Top" Height="55" Width="292" Background="Transparent" FontSize="30" Click="KøkkenOversigtKnap_Click"/>
+
+
+    </Grid>
+</Window>
