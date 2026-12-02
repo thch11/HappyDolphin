@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Windows.Controls;
 
 namespace HappyDolphin
 {
@@ -11,8 +12,10 @@ namespace HappyDolphin
         public string bordStatus { get; private set; }
         public double regning { get; private set; }
         //Constructoren
-        public Bord(int nummer)
+        public List<Menu> menukort;
+        public Bord(int nummer, List<Menu> menuListe)
         {
+            menukort = menuListe;
             bordStatus = "Ledig";
             bordNummer = nummer;
         }

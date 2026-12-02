@@ -10,29 +10,35 @@ namespace HappyDolphin
         //Variabler for vores restaurant.
         public List<Bord> bordListe{ get; private set;}
 
+        
+        public List<Menu> menuListe;
+
         //Constructoren som vi bruger til at oprette vores 15 borde.
         public Restaurant()
         {
+            menuListe = new List<Menu>();
             bordListe = new List<Bord>();
-            OpretBorde();
+            FyldMenu();
+            OpretBorde(menuListe);
+
         }
         
         //Her oprettes de 15 borde i et loop.
-        void OpretBorde()
+        void OpretBorde(List<Menu> menuListe)
         {
             Bord nytbord = null;
             int i = 0;
             while (i < 15)
             {
-                nytbord = SkabBord(i+1);
+                nytbord = SkabBord(i+1, menuListe);
                 TilføjTilListe(nytbord);
                 i++;
             }
         }
         //Bruges til at oprette et bord objekt og returnere det. 
-        Bord SkabBord(int nummer)
+        Bord SkabBord(int nummer, List<Menu> menuListe)
         {
-            Bord bord = new Bord(nummer);
+            Bord bord = new Bord(nummer, menuListe);
             return bord;
         }
 
@@ -40,6 +46,42 @@ namespace HappyDolphin
         void TilføjTilListe(Bord bord)
         {
             bordListe.Add(bord);
+        }
+        void FyldMenu()
+        {
+            // Nigiri menu
+            menuListe.Add(new Menu { fisk = true, vegetarisk = false, drikkevarer = false, navn = "Forloren Smørbrod", beskrivelse = "2x Nigiri med Laks", pris = 29.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = false, navn = "Forloren Smørbrod", beskrivelse = "2x Nigiri med Avocado", pris = 29.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = false, navn = "Forloren Smørbrod", beskrivelse = "2x Nigiri med Tofu", pris = 29.95 });
+
+            // Maki menu
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = false, navn = "Forloren Pizzasnegl", beskrivelse = "6x Maki med Agurk", pris = 34.95 });
+            menuListe.Add(new Menu { fisk = true, vegetarisk = false, drikkevarer = false, navn = "Forloren Pizzasnegl", beskrivelse = "6x Maki med Rejer", pris = 34.95 });
+            menuListe.Add(new Menu { fisk = true, vegetarisk = false, drikkevarer = false, navn = "Forloren Pizzasnegl", beskrivelse = "6x Maki med Tun", pris = 34.95 });
+
+            // Varme Retter
+            menuListe.Add(new Menu { fisk = false, vegetarisk = false, drikkevarer = false, navn = "Forloren Killing i Karry", beskrivelse = "Kylling i Karry", pris = 89.95 });
+            menuListe.Add(new Menu { fisk = true, vegetarisk = false, drikkevarer = false, navn = "Forloren Bolognese", beskrivelse = "Laks i Rød Karry", pris = 99.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = false, drikkevarer = false, navn = "Forloren Hund", beskrivelse = "Tonkatsu (Paneret Svinekød)", pris = 109.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = false, navn = "Forloren Øllebrød", beskrivelse = "Misosuppe", pris = 79.95 });
+
+            // Dessert Menu
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = false, navn = "Forloren Fløderand", beskrivelse = "Vaniljeis", pris = 49.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = false, navn = "Forloren Risalamande", beskrivelse = "Tapioka Budding", pris = 49.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = false, navn = "Forloren Forårsrulle", beskrivelse = "Rullet pandekage med Frugt og Chokoladesauce", pris = 49.95 });
+
+            // Børne Menu
+            menuListe.Add(new Menu { fisk = false, vegetarisk = false, drikkevarer = false, navn = "Forloren Dinosaur", beskrivelse = "Kyllinge nuggets", pris = 59.95 });
+            menuListe.Add(new Menu { fisk = true, vegetarisk = false, drikkevarer = false, navn = "Forloren Wienerschnitzel", beskrivelse = "Fiskefillet med pomfritter", pris = 59.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = false, navn = "Pomfritter", beskrivelse = "Pomfritter", pris = 39.95 });
+
+            // Drikkevarer
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = true, navn = "Vand", beskrivelse = "50cl Vand", pris = 24.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = true, navn = "Sodavand", beskrivelse = "50cl Cola", pris = 34.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = true, navn = "Te", beskrivelse = "25cl Te", pris = 24.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = true, navn = "Øl", beskrivelse = "33cl Øl", pris = 33.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = true, navn = "Rose", beskrivelse = "25cl glas Rose", pris = 44.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = true, navn = "Hvidvin", beskrivelse = "25cl glas Hvidvin", pris = 43.95 });
         }
     }
 
