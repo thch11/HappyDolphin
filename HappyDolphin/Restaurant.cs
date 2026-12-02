@@ -5,17 +5,19 @@ using System.Text;
 namespace HappyDolphin
 {
     //Simon
-    //Det her er vores Restaurant class, som bruger en constructor og 2 metoder for at skabe en 15 borde og sætter dem ind i en liste.
     public class Restaurant
     {
+        //Variabler for vores restaurant.
         public List<Bord> bordListe{ get; private set;}
 
+        //Constructoren som vi bruger til at oprette vores 15 borde.
         public Restaurant()
         {
             bordListe = new List<Bord>();
             OpretBorde();
         }
         
+        //Her oprettes de 15 borde i et loop.
         void OpretBorde()
         {
             Bord nytbord = null;
@@ -27,11 +29,14 @@ namespace HappyDolphin
                 i++;
             }
         }
+        //Bruges til at oprette et bord objekt og returnere det. 
         Bord SkabBord(int nummer)
         {
             Bord bord = new Bord(nummer);
             return bord;
         }
+
+        //Tilføjer et modtaget bord til bordlisten.
         void TilføjTilListe(Bord bord)
         {
             bordListe.Add(bord);

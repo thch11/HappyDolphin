@@ -19,6 +19,7 @@
         <StackPanel x:Name="MenuStackPanel" HorizontalAlignment="Center" Margin="0,34,0,10" Width="780" />
         <CheckBox x:Name="VegetariskTjekBoks" Content="Vegetarisk" HorizontalAlignment="Left" Margin="10,8,0,0" VerticalAlignment="Top"/>
         <CheckBox x:Name="UdenFiskTjekBoks" Content="Uden Fisk" HorizontalAlignment="Left" Margin="108,8,0,0" VerticalAlignment="Top"/>
+        <Label x:Name="BordPladsLabel" Content="" HorizontalAlignment="Left" Margin="643,7,0,0" VerticalAlignment="Top"/>
 
     </Grid>
 </Window>
