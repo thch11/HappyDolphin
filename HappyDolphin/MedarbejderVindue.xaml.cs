@@ -37,9 +37,9 @@ namespace HappyDolphin
         //Bordet bliver sendt med til KundeVindue og MedarbejderVindue bliver lukket.
         private void ReserverBordKnap_Click(object sender, RoutedEventArgs e)
         {
-            if (BordDropBoks.SelectedItem != null)
+            Bord nuværendebord = (Bord)BordDropBoks.SelectedItem;
+            if (nuværendebord != null && nuværendebord.bordStatus == "Ledig")
             {
-                Bord nuværendebord = (Bord)BordDropBoks.SelectedItem;
                 KundeVindue kundeVindue = new KundeVindue(restaurant, nuværendebord);
                 nuværendebord.ÆndreStatus("Booket");
                 kundeVindue.Show();
@@ -47,7 +47,24 @@ namespace HappyDolphin
             }
             else
             {
-                System.Windows.MessageBox.Show("Du har ikke valgt et bord. Vælg venligst et bord.", "HappyDolphin");
+                System.Windows.MessageBox.Show("Du har ikke valgt et bord, eller bordet er ikke ledigt. Vælg et ledigt bord", "HappyDolphin");
+            }
+        }
+        //Thomas
+        //Tjekker om der er valgt et bord i drop down boksen.
+        //Hvis der er og status på det valgte bord = Booket, så bliver bordet nulstillet(betalt).
+        private void BetalBord_Click(object sender, RoutedEventArgs e)
+        {
+            Bord nuværendebord = (Bord)BordDropBoks.SelectedItem;
+            if (nuværendebord != null && nuværendebord.bordStatus == "Booket")
+            {
+                nuværendebord.NulstilBord();
+                BordDropBoks.Items.Refresh();
+                BordDropBoks.SelectedItem = null;
+            }
+            else
+            {
+                System.Windows.MessageBox.Show("Du har ikke valgt et bord, eller bordet er ikke booket. Vælg et booket bord", "HappyDolphin");
             }
         }
     }

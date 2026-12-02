@@ -22,6 +22,8 @@ namespace HappyDolphin
         public KundeVindue(Restaurant r, Bord b)
         {
             InitializeComponent();
+            bord = b;
+            BordPladsLabel.Content = "Bord " + bord.bordNummer;
             this.restaurant = r;
         }
         private void AfslutBordKnap_Click(object sender, RoutedEventArgs e)
