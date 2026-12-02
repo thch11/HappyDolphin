@@ -17,23 +17,38 @@ namespace HappyDolphin
     /// </summary>
     public partial class MedarbejderVindue : Window
     {
-        public MedarbejderVindue()
+        Restaurant restaurant;
+        public MedarbejderVindue(Restaurant r)
         {
             InitializeComponent();
+            this.restaurant = r;
+            BordDropBoks.ItemsSource = restaurant.bordListe;
         }
 
         private void KøkkenOversigtKnap_Click(object sender, RoutedEventArgs e)
         {
-            KøkkenVindue køkkenVindue = new KøkkenVindue();
+            KøkkenVindue køkkenVindue = new KøkkenVindue(restaurant);
             køkkenVindue.Show();
             this.Close();
         }
-
+        //Simon
+        //Denne kode gør sådan, at når et bord bliver valgt i dropboksen, kan man reserver bordet.
+        //Dette ændre status på valgte bord fra "Ledig" til "Booket".
+        //Bordet bliver sendt med til KundeVindue og MedarbejderVindue bliver lukket.
         private void ReserverBordKnap_Click(object sender, RoutedEventArgs e)
         {
-            KundeVindue kundeVindue = new KundeVindue();
-            kundeVindue.Show();
-            this.Close();
+            if (BordDropBoks.SelectedItem != null)
+            {
+                Bord nuværendebord = (Bord)BordDropBoks.SelectedItem;
+                KundeVindue kundeVindue = new KundeVindue(restaurant, nuværendebord);
+                nuværendebord.ÆndreStatus("Booket");
+                kundeVindue.Show();
+                this.Close();
+            }
+            else
+            {
+                System.Windows.MessageBox.Show("Du har ikke valgt et bord. Vælg venligst et bord.", "HappyDolphin");
+            }
         }
     }
 }

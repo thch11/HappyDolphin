@@ -22,14 +22,14 @@ namespace HappyDolphin
             int i = 0;
             while (i < 15)
             {
-                nytbord = SkabBord();
+                nytbord = SkabBord(i+1);
                 TilføjTilListe(nytbord);
                 i++;
             }
         }
-        Bord SkabBord()
+        Bord SkabBord(int nummer)
         {
-            Bord bord = new Bord();
+            Bord bord = new Bord(nummer);
             return bord;
         }
         void TilføjTilListe(Bord bord)

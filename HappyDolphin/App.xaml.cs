@@ -14,6 +14,9 @@ namespace HappyDolphin
         {
             base.OnStartup(e);
             Restaurant restaurant = new Restaurant();
+
+            StartVindue startVindue = new StartVindue(restaurant);
+            startVindue.Show();
         }
     }
 

@@ -18,14 +18,17 @@ namespace HappyDolphin
     /// </summary>
     public partial class KøkkenVindue : Window
     {
-        public KøkkenVindue()
+        Restaurant restaurant;
+
+        public KøkkenVindue(Restaurant r)
         {
             InitializeComponent();
+            this.restaurant = r;
         }
 
         private void LogUdKnap_Click(object sender, RoutedEventArgs e)
         {
-            StartVindue startVindue = new StartVindue();
+            StartVindue startVindue = new StartVindue(restaurant);
             startVindue.Show();
             this.Close();
         }
