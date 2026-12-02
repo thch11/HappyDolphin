@@ -4,6 +4,8 @@ using System.Text;
 
 namespace HappyDolphin
 {
+    //Simon
+    //Det her er vores Restaurant class, som bruger en constructor og 2 metoder for at skabe en 15 borde og sætter dem ind i en liste.
     public class Restaurant
     {
         public List<Bord> bordListe{ get; private set;}
