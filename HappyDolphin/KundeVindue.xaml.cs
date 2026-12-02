@@ -25,6 +25,10 @@ namespace HappyDolphin
             bord = b;
             BordPladsLabel.Content = "Bord " + bord.bordNummer;
             this.restaurant = r;
+
+            MenuListBox.ItemsSource = bord.FyldMenuGUI();
+            BestillingLabel.Content = "";
+            PrisLabel.Content = "Pris: " + bord.RegningSum();
         }
         private void AfslutBordKnap_Click(object sender, RoutedEventArgs e)
         {
@@ -33,5 +37,20 @@ namespace HappyDolphin
             this.Close();
         }
 
+        //Thomas
+        //Vi tilføjer de valgte ting i listen og lægger dem ind i en bestillingsliste for bordet. 
+        //De valgte ting vises i bestillingen til højre, og prisen opdateres løbende. 
+        private void MenuListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (MenuListBox.SelectedItem != null)
+            {
+                StackPanel selectedItem = (StackPanel)MenuListBox.SelectedItem;
+                Menu valgtTing = (Menu)selectedItem.Tag;
+                bord.bestilling.Add(valgtTing);
+                BestillingLabel.Content = BestillingLabel.Content + valgtTing.beskrivelse + Environment.NewLine;
+                PrisLabel.Content = "Pris: " + bord.RegningSum();
+                MenuListBox.SelectedIndex = -1;
+            }
+        }
     }
 }
