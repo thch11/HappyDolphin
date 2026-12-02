@@ -1,5 +1,6 @@
 ﻿using System.Configuration;
 using System.Data;
+using System.Threading.Channels;
 using System.Windows;
 
 namespace HappyDolphin
@@ -9,6 +10,11 @@ namespace HappyDolphin
     /// </summary>
     public partial class App : Application
     {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+            Restaurant restaurant = new Restaurant();
+        }
     }
 
 }
