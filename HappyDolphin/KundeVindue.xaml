@@ -16,10 +16,13 @@
             </Ellipse.Fill>
         </Ellipse>
         <Button x:Name="AfslutBordKnap" Content="Afslut Bord" HorizontalAlignment="Left" Margin="708,10,0,0" VerticalAlignment="Top" Background="Transparent" Height="19" Width="82" Click="AfslutBordKnap_Click"/>
-        <StackPanel x:Name="MenuStackPanel" HorizontalAlignment="Center" Margin="0,34,0,10" Width="780" />
         <CheckBox x:Name="VegetariskTjekBoks" Content="Vegetarisk" HorizontalAlignment="Left" Margin="10,8,0,0" VerticalAlignment="Top"/>
         <CheckBox x:Name="UdenFiskTjekBoks" Content="Uden Fisk" HorizontalAlignment="Left" Margin="108,8,0,0" VerticalAlignment="Top"/>
         <Label x:Name="BordPladsLabel" Content="" HorizontalAlignment="Left" Margin="643,7,0,0" VerticalAlignment="Top"/>
+        <ListBox x:Name="MenuListBox" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="10,38,233,10" Background="Transparent" SelectionChanged="MenuListBox_SelectionChanged"/>
+        <Label x:Name="BestillingLabel" Content="" HorizontalAlignment="Left" Margin="589,38,0,0" VerticalAlignment="Top" Height="274" Width="201"/>
+        <Label x:Name="PrisLabel" Content="" HorizontalAlignment="Left" Margin="708,317,0,0" VerticalAlignment="Top" Width="79"/>
+        <Button Content="Bestil" HorizontalAlignment="Left" Margin="586,348,0,0" VerticalAlignment="Top" Height="48" Width="201" Background="Transparent" FontSize="20"/>
 
     </Grid>
 </Window>

@@ -47,6 +47,8 @@ namespace HappyDolphin
         {
             bordListe.Add(bord);
         }
+        //Simon
+        //Vi har udfyldt menuen
         void FyldMenu()
         {
             // Nigiri menu
