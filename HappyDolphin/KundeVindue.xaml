@@ -20,7 +20,7 @@
         <ListBox x:Name="MenuListBox" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="10,38,233,10" Background="Transparent" SelectionChanged="MenuListBox_SelectionChanged"/>
         <Label x:Name="BestillingLabel" Content="" HorizontalAlignment="Left" Margin="589,38,0,0" VerticalAlignment="Top" Height="274" Width="201"/>
         <Label x:Name="PrisLabel" Content="" HorizontalAlignment="Left" Margin="708,317,0,0" VerticalAlignment="Top" Width="79"/>
-        <Button Content="Bestil" HorizontalAlignment="Left" Margin="586,348,0,0" VerticalAlignment="Top" Height="48" Width="201" Background="Transparent" FontSize="20"/>
+        <Button x:Name="BestilKnap" Content="Bestil" HorizontalAlignment="Left" Margin="586,348,0,0" VerticalAlignment="Top" Height="48" Width="201" Background="Transparent" FontSize="20" Click="BestilKnap_Click"/>
         <Button x:Name="UdenFiskKnap" Content="Uden Fisk" HorizontalAlignment="Left" Margin="89,10,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.813,-1.049" Background="Transparent" Click="UdenFiskKnap_Click"/>
         <Button x:Name="VegetariskKnap" Content="Vegetarisk" HorizontalAlignment="Left" Margin="153,10,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.813,-1.049" Background="Transparent" Click="VegetariskKnap_Click"/>
         <Button x:Name="HeleMenuKnap" Content="Hele Menu" HorizontalAlignment="Left" Margin="19,10,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.813,-1.049" Background="Transparent" Click="HeleMenuKnap_Click"/>

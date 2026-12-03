@@ -40,7 +40,10 @@ namespace HappyDolphin
             return "Bord " + bordNummer + " - " + bordStatus;
         }
 
-
+        public void OptælRegning()
+        {
+            regning = Math.Round(regning + RegningSum(),2);
+        }
         //Thomas
         //Vi opretter stackpanel objekter som vi fylder ud med to tekster, det er vertikalt
         //Så de lægger lige over hinanden som et navn og en beskrivelse
