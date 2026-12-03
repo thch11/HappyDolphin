@@ -52,5 +52,29 @@ namespace HappyDolphin
                 MenuListBox.SelectedIndex = -1;
             }
         }
+
+        private void UdenFiskKnap_Click(object sender, RoutedEventArgs e)
+        {
+            MenuListBox.ItemsSource = bord.MenuUdenFisk();
+            MenuListBox.Items.Refresh();
+        }
+
+        private void VegetariskKnap_Click(object sender, RoutedEventArgs e)
+        {
+            MenuListBox.ItemsSource = bord.MenuVegetarisk();
+            MenuListBox.Items.Refresh();
+        }
+
+        private void HeleMenuKnap_Click(object sender, RoutedEventArgs e)
+        {
+            MenuListBox.ItemsSource = bord.FyldMenuGUI();
+            MenuListBox.Items.Refresh();
+        }
+
+        private void DrikkevarerKnap_Click(object sender, RoutedEventArgs e)
+        {
+            MenuListBox.ItemsSource= bord.MenuDrikkevarer();
+            MenuListBox.Items.Refresh();
+        }
     }
 }

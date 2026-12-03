@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Windows;
+using System.Windows.Controls;
 
 namespace HappyDolphin
 {
@@ -20,7 +22,6 @@ namespace HappyDolphin
             bordListe = new List<Bord>();
             FyldMenu();
             OpretBorde(menuListe);
-
         }
         
         //Her oprettes de 15 borde i et loop.
@@ -52,9 +53,9 @@ namespace HappyDolphin
         void FyldMenu()
         {
             // Nigiri menu
-            menuListe.Add(new Menu { fisk = true, vegetarisk = false, drikkevarer = false, navn = "Forloren Smørbrod", beskrivelse = "2x Nigiri med Laks", pris = 29.95 });
-            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = false, navn = "Forloren Smørbrod", beskrivelse = "2x Nigiri med Avocado", pris = 29.95 });
-            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = false, navn = "Forloren Smørbrod", beskrivelse = "2x Nigiri med Tofu", pris = 29.95 });
+            menuListe.Add(new Menu { fisk = true, vegetarisk = false, drikkevarer = false, navn = "Forloren Smørrebrød", beskrivelse = "2x Nigiri med Laks", pris = 29.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = false, navn = "Forloren Smørrebrød", beskrivelse = "2x Nigiri med Avocado", pris = 29.95 });
+            menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = false, navn = "Forloren Smørrebrød", beskrivelse = "2x Nigiri med Tofu", pris = 29.95 });
 
             // Maki menu
             menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = false, navn = "Forloren Pizzasnegl", beskrivelse = "6x Maki med Agurk", pris = 34.95 });
@@ -86,5 +87,4 @@ namespace HappyDolphin
             menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = true, navn = "Hvidvin", beskrivelse = "25cl glas Hvidvin", pris = 43.95 });
         }
     }
-
 }
