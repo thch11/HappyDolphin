@@ -76,5 +76,13 @@ namespace HappyDolphin
             MenuListBox.ItemsSource= bord.MenuDrikkevarer();
             MenuListBox.Items.Refresh();
         }
+        private void BestilKnap_Click(object sender, RoutedEventArgs e)
+        {
+            restaurant.bestillinger.Add(new Bestilling(bord.bestilling, bord));
+            bord.OptælRegning();
+            bord.bestilling.Clear();
+            BestillingLabel.Content = "";
+            PrisLabel.Content = "Pris: " + bord.RegningSum();
+        }
     }
 }

@@ -11,13 +11,14 @@ namespace HappyDolphin
     {
         //Variabler for vores restaurant.
         public List<Bord> bordListe{ get; private set;}
+        public List<Menu> menuListe { get; private set; }
 
-        
-        public List<Menu> menuListe;
+        public List<Bestilling> bestillinger { get; private set; }
 
         //Constructoren som vi bruger til at oprette vores 15 borde.
         public Restaurant()
         {
+            bestillinger = new List<Bestilling>();
             menuListe = new List<Menu>();
             bordListe = new List<Bord>();
             FyldMenu();
