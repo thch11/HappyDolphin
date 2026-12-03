@@ -83,6 +83,8 @@ namespace HappyDolphin
             bord.bestilling.Clear();
             BestillingLabel.Content = "";
             PrisLabel.Content = "Pris: " + bord.RegningSum();
+            System.Windows.MessageBox.Show(restaurant.KvitteringBesked());
+
         }
     }
 }

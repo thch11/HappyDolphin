@@ -87,5 +87,17 @@ namespace HappyDolphin
             menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = true, navn = "Rose", beskrivelse = "25cl glas Rose", pris = 44.95 });
             menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = true, navn = "Hvidvin", beskrivelse = "25cl glas Hvidvin", pris = 43.95 });
         }
+
+        public string KvitteringBesked()
+        {
+            string bestillingstekst = "Tak for din bestilling! Du har bestilt: " + Environment.NewLine;
+            int i = 0;
+            while (i < bestillinger[bestillinger.Count - 1].bestilling.Count)
+            {
+                bestillingstekst = bestillingstekst + bestillinger[bestillinger.Count - 1].bestilling[i].beskrivelse + Environment.NewLine;
+                i++;
+            }
+            return bestillingstekst;
+        }
     }
 }
