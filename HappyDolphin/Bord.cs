@@ -50,25 +50,7 @@ namespace HappyDolphin
             List<StackPanel> stackPanelliste = new List<StackPanel>();
             for (int i = 0; i < menukort.Count; i++)
             {
-                StackPanel panel = new StackPanel();
-                panel.Orientation = Orientation.Vertical;
-                panel.Margin = new Thickness(5);
-                panel.Tag = menukort[i];
-
-                TextBlock tekst = new TextBlock();
-                tekst.Text = menukort[i].navn + " - " + menukort[i].pris + ",-";
-                tekst.VerticalAlignment = VerticalAlignment.Center;
-                tekst.FontSize = 14;
-
-                TextBlock beskrivelse = new TextBlock();
-                beskrivelse.Text = menukort[i].beskrivelse;
-                beskrivelse.VerticalAlignment = VerticalAlignment.Center;
-                beskrivelse.FontSize = 10;
-
-                panel.Children.Add(tekst);
-                panel.Children.Add(beskrivelse);
-
-                stackPanelliste.Add(panel);
+                stackPanelliste.Add(OpretStackPanel(menukort[i]));
             }
             return stackPanelliste;
         }
@@ -86,7 +68,70 @@ namespace HappyDolphin
             }
             return Math.Round(pris,2);
         }
+        public List<StackPanel> MenuUdenFisk()
+        {
+            List<StackPanel> menuudenfisk = new List<StackPanel>();
+            int i = 0;
+            while (i < menukort.Count)
+            {
+                if (menukort[i].fisk == false)
+                {
+                    menuudenfisk.Add(OpretStackPanel(menukort[i]));
+                }
+                i++;
+            }
+            return menuudenfisk;
+        }
+        public List<StackPanel> MenuVegetarisk()
+        {
+            List<StackPanel> menuvegetarisk = new List<StackPanel>();
+            int i = 0;
+            while (i < menukort.Count)
+            {
+                if (menukort[i].vegetarisk == true)
+                {
+                    menuvegetarisk.Add(OpretStackPanel(menukort[i]));
+                }
+                i++;
+            }
+            return menuvegetarisk;
+        }
+
+        public List<StackPanel> MenuDrikkevarer()
+        {
+            List<StackPanel> menudrikke = new List<StackPanel>();
+            int i = 0;
+            while (i < menukort.Count)
+            {
+                if (menukort[i].drikkevarer == true)
+                {
+                    menudrikke.Add(OpretStackPanel(menukort[i]));
+                }
+                i++;
+            }
+            return menudrikke;
+        }
+        public StackPanel OpretStackPanel(Menu menu)
+        {
+            StackPanel panel = new StackPanel();
+            panel.Orientation = Orientation.Vertical;
+            panel.Margin = new Thickness(5);
+            panel.Tag = menu;
+
+            TextBlock tekst = new TextBlock();
+            tekst.Text = menu.navn + " - " + menu.pris + ",-";
+            tekst.VerticalAlignment = VerticalAlignment.Center;
+            tekst.FontSize = 14;
+
+            TextBlock beskrivelse = new TextBlock();
+            beskrivelse.Text = menu.beskrivelse;
+            beskrivelse.VerticalAlignment = VerticalAlignment.Center;
+            beskrivelse.FontSize = 10;
+
+            panel.Children.Add(tekst);
+            panel.Children.Add(beskrivelse);
+
+            return panel;
+        }
     }
-
-
 }
