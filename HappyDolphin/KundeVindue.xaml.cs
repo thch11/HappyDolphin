@@ -46,10 +46,15 @@ namespace HappyDolphin
             {
                 StackPanel selectedItem = (StackPanel)MenuListBox.SelectedItem;
                 Menu valgtTing = (Menu)selectedItem.Tag;
-                bord.bestilling.Add(valgtTing);
-                BestillingLabel.Content = BestillingLabel.Content + valgtTing.beskrivelse + Environment.NewLine;
-                PrisLabel.Content = "Pris: " + bord.RegningSum();
-                MenuListBox.SelectedIndex = -1;
+                if (valgtTing.pris != 0)
+                {
+                    //StackPanel selectedItem = (StackPanel)MenuListBox.SelectedItem;
+                    //Menu valgtTing = (Menu)selectedItem.Tag;
+                    bord.bestilling.Add(valgtTing);
+                    BestillingLabel.Content = BestillingLabel.Content + valgtTing.beskrivelse + Environment.NewLine;
+                    PrisLabel.Content = "Pris: " + bord.RegningSum();
+                    MenuListBox.SelectedIndex = -1;
+                }
             }
         }
 
