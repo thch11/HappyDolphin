@@ -12,7 +12,8 @@
     <None Remove="Images\Background.png" />
     <None Remove="Images\HappyDolphin.jpg" />
     <None Remove="Images\Logo.png" />
-    <None Remove="Images\LogoTransparentBackground.png" />
+    <None Remove="Images\NoFish.png" />
+    <None Remove="Images\Vegetarisk.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -25,7 +26,10 @@
     <Resource Include="Images\Logo.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\LogoTransparentBackground.png">
+    <Resource Include="Images\NoFish.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Vegetarisk.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>

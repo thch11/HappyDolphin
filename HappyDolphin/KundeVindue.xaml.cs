@@ -29,6 +29,7 @@ namespace HappyDolphin
             MenuListBox.ItemsSource = bord.FyldMenuGUI();
             BestillingLabel.Content = "";
             PrisLabel.Content = "Pris: " + bord.RegningSum();
+            BordRegning.Content = "Din regning: " + bord.regning;
         }
         private void AfslutBordKnap_Click(object sender, RoutedEventArgs e)
         {
@@ -89,7 +90,7 @@ namespace HappyDolphin
             BestillingLabel.Content = "";
             PrisLabel.Content = "Pris: " + bord.RegningSum();
             System.Windows.MessageBox.Show(restaurant.KvitteringBesked());
-
+            BordRegning.Content = "Din regning: " + bord.regning + ",-";
         }
     }
 }
