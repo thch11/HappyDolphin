@@ -94,6 +94,8 @@ namespace HappyDolphin
             menuListe.Add(new Menu { fisk = false, vegetarisk = true, drikkevarer = true, navn = "Hvidvin", beskrivelse = "25cl glas Hvidvin", pris = 43.95 });
         }
 
+        //Thomas
+        //Finder den sidste bestilling i bestillingslisten, og udskriver alle beskrivelser for de menu objekter der ligger i bestillingen. 
         public string KvitteringBesked()
         {
             string bestillingstekst = "Tak for din bestilling! Du har bestilt: " + Environment.NewLine;

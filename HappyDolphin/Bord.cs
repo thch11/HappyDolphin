@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media.Imaging;
 
 namespace HappyDolphin
 {
@@ -117,13 +118,17 @@ namespace HappyDolphin
         public StackPanel OpretStackPanel(Menu menu)
         {
             StackPanel panel = new StackPanel();
-            panel.Orientation = Orientation.Vertical;
+            panel.Orientation = Orientation.Horizontal;
             panel.Margin = new Thickness(5);
             panel.Tag = menu;
 
+            StackPanel textPanel = new StackPanel();
+            textPanel.Orientation = Orientation.Vertical;
+            textPanel.VerticalAlignment = VerticalAlignment.Center;
+
             TextBlock tekst = new TextBlock();
             if (menu.pris != 0)
-            { 
+            {
                 tekst.Text = menu.navn + " - " + menu.pris + ",-";
             }
             else
@@ -139,8 +144,31 @@ namespace HappyDolphin
             beskrivelse.VerticalAlignment = VerticalAlignment.Center;
             beskrivelse.FontSize = 10;
 
-            panel.Children.Add(tekst);
-            panel.Children.Add(beskrivelse);
+            textPanel.Children.Add(tekst);
+            textPanel.Children.Add(beskrivelse);
+            panel.Children.Add(textPanel);
+
+            if (menu.vegetarisk == true && menu.pris != 0 && menu.drikkevarer == false)
+            {
+                Image billede = new Image();
+                billede.Width = 20;
+                billede.Height = 20;
+                billede.Margin = new Thickness(5, 0, 0, 0);
+                billede.VerticalAlignment = VerticalAlignment.Center;
+                billede.Source = new BitmapImage(new System.Uri("Images/Vegetarisk.png", System.UriKind.Relative));
+                panel.Children.Add(billede);
+            }
+
+            if (menu.fisk == false && menu.pris != 0 && menu.drikkevarer == false)
+            {
+                Image billede = new Image();
+                billede.Width = 20;
+                billede.Height = 20;
+                billede.Margin = new Thickness(5, 0, 0, 0);
+                billede.VerticalAlignment = VerticalAlignment.Center;
+                billede.Source = new BitmapImage(new System.Uri("Images/NoFish.png", System.UriKind.Relative));
+                panel.Children.Add(billede);
+            }
 
             return panel;
         }
