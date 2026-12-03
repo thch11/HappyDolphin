@@ -120,12 +120,20 @@ namespace HappyDolphin
             panel.Orientation = Orientation.Vertical;
             panel.Margin = new Thickness(5);
             panel.Tag = menu;
+            
 
+            
             TextBlock tekst = new TextBlock();
-            tekst.Text = menu.navn + " - " + menu.pris + ",-";
+            if (menu.pris != 0)
+            { 
+                tekst.Text = menu.navn + " - " + menu.pris + ",-";
+            }
+            else
+            {
+                tekst.Text = menu.navn;
+            }
             tekst.VerticalAlignment = VerticalAlignment.Center;
             tekst.FontSize = 14;
-
             TextBlock beskrivelse = new TextBlock();
             beskrivelse.Text = menu.beskrivelse;
             beskrivelse.VerticalAlignment = VerticalAlignment.Center;
