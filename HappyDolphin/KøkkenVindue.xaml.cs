@@ -24,6 +24,17 @@ namespace HappyDolphin
         {
             InitializeComponent();
             this.restaurant = r;
+            OpdaterUI();
+        }
+
+        //Thomas
+        //Opdaterer vores UI
+        public void OpdaterUI()
+        {
+            KøkkenListBoxModtaget.ItemsSource = restaurant.OpretStackPanelTilKøkken("Modtaget");
+            KøkkenListBoxModtaget.Items.Refresh();
+            KøkkenListBoxForberedes.ItemsSource = restaurant.OpretStackPanelTilKøkken("Forberedes");
+            KøkkenListBoxForberedes.Items.Refresh();
         }
 
         private void LogUdKnap_Click(object sender, RoutedEventArgs e)
@@ -31,6 +42,28 @@ namespace HappyDolphin
             StartVindue startVindue = new StartVindue(restaurant);
             startVindue.Show();
             this.Close();
+        }
+
+        private void BestillingForberedesKnap_Click(object sender, RoutedEventArgs e)
+        {
+            if(KøkkenListBoxModtaget.SelectedItem != null)
+            {
+                StackPanel valgt = (StackPanel)KøkkenListBoxModtaget.SelectedItem;
+                Bestilling valgtBestilling = (Bestilling)valgt.Tag;
+                valgtBestilling.ÆndreStatus("Forberedes");
+                OpdaterUI();
+            }
+        }
+
+        private void BestillingKlarKnap_Click(object sender, RoutedEventArgs e)
+        {
+            if (KøkkenListBoxForberedes.SelectedItem != null)
+            {
+                StackPanel valgt = (StackPanel)KøkkenListBoxForberedes.SelectedItem;
+                Bestilling valgtBestilling = (Bestilling)valgt.Tag;
+                valgtBestilling.ÆndreStatus("Færdig");
+                OpdaterUI();
+            }
         }
     }
 }

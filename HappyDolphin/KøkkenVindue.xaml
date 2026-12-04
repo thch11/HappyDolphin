@@ -10,7 +10,12 @@
         <Grid.Background>
             <ImageBrush ImageSource="/Images/Background.png" Stretch="Fill"/>
         </Grid.Background>
-        <ListBox d:ItemsSource="{d:SampleData ItemCount=5}" Margin="10,77,10,10" Background="Transparent"/>
-        <Button x:Name="LogUdKnap" Content="Log Ud" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Background="Transparent" Height="62" Width="188" Click="LogUdKnap_Click"/>
+        <ListBox x:Name="KøkkenListBoxModtaget" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="10,77,400,10" Background="Transparent"/>
+        <Button x:Name="LogUdKnap" Content="Log Ud" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Background="Transparent" Height="31" Width="188" Click="LogUdKnap_Click"/>
+        <Button x:Name="BestillingKlarKnap" Content="Bestilling klar" HorizontalAlignment="Left" Margin="594,10,0,0" VerticalAlignment="Top" Height="31" Width="196" Background="Transparent" Click="BestillingKlarKnap_Click"/>
+        <Button x:Name="BestillingForberedesKnap" Content="Bestilling forberedes" HorizontalAlignment="Left" Margin="393,10,0,0" VerticalAlignment="Top" Height="31" Width="196" Background="Transparent" Click="BestillingForberedesKnap_Click"/>
+        <ListBox x:Name="KøkkenListBoxForberedes" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="400,77,17,10" Background="Transparent"/>
+        <Label Content="Modtagede bestillinger" HorizontalAlignment="Left" Margin="10,39,0,0" VerticalAlignment="Top" Width="271" FontSize="22"/>
+        <Label Content="Bestillinger der forberedes nu" HorizontalAlignment="Left" Margin="400,41,0,0" VerticalAlignment="Top" Width="319" FontSize="22"/>
     </Grid>
 </Window>
