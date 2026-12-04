@@ -10,7 +10,7 @@ namespace HappyDolphin
     public class Restaurant
     {
         //Variabler for vores restaurant.
-        public List<Bord> bordListe{ get; private set;}
+        public List<Bord> bordListe { get; private set; }
         public List<Menu> menuListe { get; private set; }
 
         public List<Bestilling> bestillinger { get; private set; }
@@ -24,7 +24,7 @@ namespace HappyDolphin
             FyldMenu();
             OpretBorde(menuListe);
         }
-        
+
         //Her oprettes de 15 borde i et loop.
         void OpretBorde(List<Menu> menuListe)
         {
@@ -32,7 +32,7 @@ namespace HappyDolphin
             int i = 0;
             while (i < 15)
             {
-                nytbord = SkabBord(i+1, menuListe);
+                nytbord = SkabBord(i + 1, menuListe);
                 TilføjTilListe(nytbord);
                 i++;
             }
@@ -106,6 +106,46 @@ namespace HappyDolphin
                 i++;
             }
             return bestillingstekst;
+        }
+
+
+        //Thomas
+        //Opretter en liste med stackpanels, den looper igennem listen med bestillinger
+        //og for hver bestilling looper den igennem listen med menu objekter og skriver en tekst til hver af dem.
+        public List<StackPanel> OpretStackPanelTilKøkken(string status)
+        {
+            List<StackPanel> stackpanelListe = new List<StackPanel>();
+            int i = 0;
+            while (i < bestillinger.Count)
+            {
+                if (bestillinger[i].status == status)
+                {
+                    StackPanel panel = new StackPanel();
+                    panel.Orientation = Orientation.Vertical;
+                    panel.Margin = new Thickness(5);
+                    panel.Tag = bestillinger[i];
+
+                    TextBlock tekst = new TextBlock();
+                    tekst.Text = "Bestilling - Bord " + bestillinger[i].bord.bordNummer;
+                    tekst.FontWeight = FontWeights.Bold;
+                    tekst.FontSize = 18;
+
+                    panel.Children.Add(tekst);
+
+                    int j = 0;
+                    while (j < bestillinger[i].bestilling.Count)
+                    {
+                        TextBlock beskrivelse = new TextBlock();
+                        beskrivelse.Text = "      " + bestillinger[i].bestilling[j].beskrivelse;
+                        beskrivelse.FontSize = 10;
+                        panel.Children.Add(beskrivelse);
+                        j++;
+                    }
+                    stackpanelListe.Add(panel);
+                }
+                i++;
+            }
+            return stackpanelListe;
         }
     }
 }

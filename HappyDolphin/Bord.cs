@@ -13,9 +13,9 @@ namespace HappyDolphin
         public int bordNummer { get; private set; }
         public string bordStatus { get; private set; }
         public double regning { get; private set; }
-        //Constructoren
         public List<Menu> menukort;
         public List<Menu> bestilling;
+        //Constructoren
         public Bord(int nummer, List<Menu> menuListe)
         {
             bestilling = new List<Menu>();
@@ -72,6 +72,9 @@ namespace HappyDolphin
             }
             return Math.Round(pris,2);
         }
+
+        //Simon
+        //returnerer en liste med stackpanels, men kun de ting der ikke har fisk
         public List<StackPanel> MenuUdenFisk()
         {
             List<StackPanel> menuudenfisk = new List<StackPanel>();
@@ -86,6 +89,8 @@ namespace HappyDolphin
             }
             return menuudenfisk;
         }
+        //Simon
+        //returnerer en liste med stackpanels, men kun de ting der er vegetariske
         public List<StackPanel> MenuVegetarisk()
         {
             List<StackPanel> menuvegetarisk = new List<StackPanel>();
@@ -101,6 +106,8 @@ namespace HappyDolphin
             return menuvegetarisk;
         }
 
+        //Simon
+        //returnerer en liste med stackpanels, men kun de ting der er drikkevarer
         public List<StackPanel> MenuDrikkevarer()
         {
             List<StackPanel> menudrikke = new List<StackPanel>();
@@ -115,6 +122,9 @@ namespace HappyDolphin
             }
             return menudrikke;
         }
+
+        //Thomas
+        //Opretter et stackpanel med tekst og billeder og returnerer det, så det kan blive tilføjet til listen :)
         public StackPanel OpretStackPanel(Menu menu)
         {
             StackPanel panel = new StackPanel();
