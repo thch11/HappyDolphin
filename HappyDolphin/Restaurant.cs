@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -14,6 +15,9 @@ namespace HappyDolphin
         public List<Menu> menuListe { get; private set; }
 
         public List<Bestilling> bestillinger { get; private set; }
+
+        [JsonInclude]
+        public List<Medarbejder> medarbejderLogpå { get; set; }
 
         //Constructoren som vi bruger til at oprette vores 15 borde.
         public Restaurant()

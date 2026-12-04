@@ -25,9 +25,27 @@ namespace HappyDolphin
 
         private void LogPåKnap_Click(object sender, RoutedEventArgs e)
         {
-            MedarbejderVindue medarbejderVindue = new MedarbejderVindue(restaurant);
-            medarbejderVindue.Show();
-            this.Close();
+            int i = 0;
+            while (i < restaurant.medarbejderLogpå.Count)
+            {
+                if (AdgangskodeTekstBoks.Text == restaurant.medarbejderLogpå[i].adgangskode && BrugerNavnTekstBoks.Text == restaurant.medarbejderLogpå[i].brugernavn && restaurant.medarbejderLogpå[i].administratorbruger == true)
+                {
+                    KøkkenVindue køkkenVindue = new KøkkenVindue(restaurant);
+                    køkkenVindue.Show();
+                    this.Close();
+                    break;
+                }
+                else if (AdgangskodeTekstBoks.Text == restaurant.medarbejderLogpå[i].adgangskode && BrugerNavnTekstBoks.Text == restaurant.medarbejderLogpå[i].brugernavn)
+                {
+                    MedarbejderVindue medarbejderVindue = new MedarbejderVindue(restaurant);
+                    medarbejderVindue.Show();
+                    this.Close();
+                    break;
+                }
+                i++;
+                if (i == restaurant.medarbejderLogpå.Count)
+                    System.Windows.MessageBox.Show("Forkert brugernavn eller adgangskode, prøv igen", "HappyDolphin");
+            }
         }
     }
 }

@@ -1,0 +1,15 @@
+[
+  {
+    "brugernavn": "Admin",
+    "adgangskode": "Admin",
+    "administratorbruger":  true
+  },
+  {
+    "brugernavn": "Morten",
+    "adgangskode": "123"
+  },
+  {
+    "brugernavn": "Lukas",
+    "adgangskode": "lukasersej"
+  }
+]
