@@ -53,19 +53,26 @@ namespace HappyDolphin
         //Thomas
         //Tjekker om der er valgt et bord i drop down boksen.
         //Hvis der er og status på det valgte bord = Booket, så bliver bordet nulstillet(betalt).
+        //Der er tilføjet et tjek for at være sikker på at man ikke betaler for et bord, der har igangværende bestillinger.
         private void BetalBord_Click(object sender, RoutedEventArgs e)
         {
             Bord nuværendebord = (Bord)BordDropBoks.SelectedItem;
-            if (nuværendebord != null && nuværendebord.bordStatus == "Booket")
+
+            if (restaurant.HarBordIkkeBestillinger(nuværendebord.bordNummer))
             {
-                nuværendebord.NulstilBord();
-                BordDropBoks.Items.Refresh();
-                BordDropBoks.SelectedItem = null;
+                if (nuværendebord != null && nuværendebord.bordStatus == "Booket")
+                {
+                    nuværendebord.NulstilBord();
+                    BordDropBoks.Items.Refresh();
+                    BordDropBoks.SelectedItem = null;
+                }
+                else
+                {
+                    System.Windows.MessageBox.Show("Du har ikke valgt et bord, eller bordet er ikke booket. Vælg et booket bord", "HappyDolphin");
+                }
             }
             else
-            {
-                System.Windows.MessageBox.Show("Du har ikke valgt et bord, eller bordet er ikke booket. Vælg et booket bord", "HappyDolphin");
-            }
+                System.Windows.MessageBox.Show("Bordet har igangværende bestillinger, det kan ikke afregnes endnu", "HappyDolphin");
         }
     }
 }
