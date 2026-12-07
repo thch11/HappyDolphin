@@ -58,11 +58,16 @@ namespace HappyDolphin
 
         public void OpdaterJSON()
         {
-            string projectDirectory = Directory.GetParent(AppContext.BaseDirectory).Parent.Parent.Parent.FullName;
-            string folderPath = Path.Combine(projectDirectory, "JSON");
-            string filepath = Path.Combine(folderPath, "Login.json");
+            string appFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "HappyDolphin", "JSON");
+            Directory.CreateDirectory(appFolder);
+            string loginFilePath = Path.Combine(appFolder, "Login.json");
             string json = JsonSerializer.Serialize(medarbejderLogpå, new JsonSerializerOptions { WriteIndented = true });
-            System.IO.File.WriteAllText(filepath, json);
+            System.IO.File.WriteAllText(loginFilePath, json);
+            //string projectDirectory = Directory.GetParent(AppContext.BaseDirectory).Parent.Parent.Parent.FullName;
+            //string folderPath = Path.Combine(projectDirectory, "JSON");
+            //string filepath = Path.Combine(folderPath, "Login.json");
+            //json = JsonSerializer.Serialize(medarbejderLogpå, new JsonSerializerOptions { WriteIndented = true });
+            //System.IO.File.WriteAllText(filepath, json);
         }
         //Simon
         //Vi har udfyldt menuen

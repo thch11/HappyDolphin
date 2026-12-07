@@ -16,12 +16,15 @@ namespace HappyDolphin
         {
             base.OnStartup(e);
             Restaurant restaurant = new Restaurant();
+            string appFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),"HappyDolphin","JSON");
+            Directory.CreateDirectory(appFolder);
+            string loginFilePath = Path.Combine(appFolder,"Login.json");
+            if (!File.Exists(loginFilePath))
+            {
+                File.WriteAllText(loginFilePath, "{}");
+            }
 
-            string projectDirectory = Directory.GetParent(AppContext.BaseDirectory).Parent.Parent.Parent.FullName;
-            string folderPath = Path.Combine(projectDirectory, "JSON");
-            string filepath = Path.Combine(folderPath, "Login.json");
-
-            restaurant.medarbejderLogpå = JsonSerializer.Deserialize<List<Medarbejder>>(System.IO.File.ReadAllText(filepath));
+            restaurant.medarbejderLogpå = JsonSerializer.Deserialize<List<Medarbejder>>(System.IO.File.ReadAllText(loginFilePath));
 
             StartVindue startVindue = new StartVindue(restaurant);
             startVindue.Show();
