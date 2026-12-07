@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:HappyDolphin"
         mc:Ignorable="d"
         Title="Medarbejder" Height="350" Width="400">
-    <Grid x:Name="TilføjBrugerKnap">
+    <Grid>
         <Grid.Background>
             <ImageBrush ImageSource="Images/Background.png" Stretch="Fill"/>
         </Grid.Background>

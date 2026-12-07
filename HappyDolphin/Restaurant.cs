@@ -162,5 +162,19 @@ namespace HappyDolphin
             }
             return stackpanelListe;
         }
+
+        //Thomas
+        //Finder ud af om et bord har en bestilling i bestillingslisten, og hvis det har, og bestillingen ikke er færdig, så kan bordet ikke afregnes endnu.
+        public bool HarBordIkkeBestillinger(int bordnummer)
+        {
+            int i = 0;
+            while(i < bestillinger.Count)
+            {
+                if (bestillinger[i].bord.bordNummer == bordnummer && bestillinger[i].status != "Færdig")
+                    return false;
+                i++;
+            }
+            return true;
+        }
     }
 }

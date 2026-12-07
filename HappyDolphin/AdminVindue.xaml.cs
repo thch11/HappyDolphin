@@ -31,6 +31,10 @@ namespace HappyDolphin
             this.Close();
         }
 
+        //Simon
+        //Opretter et medarbejder objekt med de to strings der er skrevet i tekstfelterne
+        //Det bliver tilføjet til restaurantens medarbejderLogpå liste
+        //Vi opdaterer vores JSON fil med den nye medarbejder. 
         private void TilføjBrugerKnap_Click(object sender, RoutedEventArgs e)
         {
             if (BrugerNavnTekstBoks.Text != "" && AdgangskodeTekstBoks.Text != "")
