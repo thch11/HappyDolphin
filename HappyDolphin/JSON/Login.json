@@ -28,5 +28,20 @@
     "brugernavn": "Batman",
     "adgangskode": "Gothamersej",
     "administratorbruger": false
+  },
+  {
+    "brugernavn": "Superman",
+    "adgangskode": "1",
+    "administratorbruger": false
+  },
+  {
+    "brugernavn": "Bubber",
+    "adgangskode": "321",
+    "administratorbruger": false
+  },
+  {
+    "brugernavn": "Alice",
+    "adgangskode": "WhoAlice",
+    "administratorbruger": false
   }
 ]
