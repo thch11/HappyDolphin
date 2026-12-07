@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Windows;
 using System.Windows.Controls;
@@ -52,6 +54,15 @@ namespace HappyDolphin
         void TilføjTilListe(Bord bord)
         {
             bordListe.Add(bord);
+        }
+
+        public void OpdaterJSON()
+        {
+            string projectDirectory = Directory.GetParent(AppContext.BaseDirectory).Parent.Parent.Parent.FullName;
+            string folderPath = Path.Combine(projectDirectory, "JSON");
+            string filepath = Path.Combine(folderPath, "Login.json");
+            string json = JsonSerializer.Serialize(medarbejderLogpå, new JsonSerializerOptions { WriteIndented = true });
+            System.IO.File.WriteAllText(filepath, json);
         }
         //Simon
         //Vi har udfyldt menuen

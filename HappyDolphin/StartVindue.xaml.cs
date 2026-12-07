@@ -31,10 +31,9 @@ namespace HappyDolphin
                 if (AdgangskodeTekstBoks.Text == restaurant.medarbejderLogpå[i].adgangskode 
                     && BrugerNavnTekstBoks.Text == restaurant.medarbejderLogpå[i].brugernavn 
                     && restaurant.medarbejderLogpå[i].administratorbruger == true)
-
                 {
-                    KøkkenVindue køkkenVindue = new KøkkenVindue(restaurant);
-                    køkkenVindue.Show();
+                    AdminVindue adminvindue = new AdminVindue(restaurant);
+                    adminvindue.Show();
                     this.Close();
                     break;
                 }
