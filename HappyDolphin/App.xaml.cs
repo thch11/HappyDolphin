@@ -21,7 +21,8 @@ namespace HappyDolphin
             string loginFilePath = Path.Combine(appFolder,"Login.json");
             if (!File.Exists(loginFilePath))
             {
-                File.WriteAllText(loginFilePath, "{}");
+                File.WriteAllText(loginFilePath, "[  {\r\n    \"brugernavn\": \"Admin\",\r\n    \"adgangskode\": \"Admin\",\r\n    \"administratorbruger\": true\r\n  }, " +
+                    "  {\r\n    \"brugernavn\": \"Morten\",\r\n    \"adgangskode\": \"123\",\r\n    \"administratorbruger\": false\r\n  }]");
             }
 
             restaurant.medarbejderLogpå = JsonSerializer.Deserialize<List<Medarbejder>>(System.IO.File.ReadAllText(loginFilePath));
