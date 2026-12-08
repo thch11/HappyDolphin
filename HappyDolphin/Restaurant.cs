@@ -36,17 +36,24 @@ namespace HappyDolphin
         {
             Bord nytbord = null;
             int i = 0;
+            int x = 0;
+            int y = 25;
             while (i < 15)
             {
-                nytbord = SkabBord(i + 1, menuListe);
+                if (x + i * 80 >= 400)
+                {
+                    y = y + 100;
+                    x = x - 400;
+                }
+                nytbord = SkabBord(i + 1, x+i*80, y, menuListe);
                 TilføjTilListe(nytbord);
                 i++;
             }
         }
         //Bruges til at oprette et bord objekt og returnere det. 
-        Bord SkabBord(int nummer, List<Menu> menuListe)
+        Bord SkabBord(int nummer, int x, int y, List<Menu> menuListe)
         {
-            Bord bord = new Bord(nummer, menuListe);
+            Bord bord = new Bord(nummer, x, y, menuListe);
             return bord;
         }
 

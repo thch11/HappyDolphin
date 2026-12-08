@@ -13,15 +13,19 @@ namespace HappyDolphin
         public int bordNummer { get; private set; }
         public string bordStatus { get; private set; }
         public double regning { get; private set; }
+        public int xkord {  get; private set; }
+        public int ykord {  get; private set; }
         public List<Menu> menukort;
         public List<Menu> bestilling;
         //Constructoren
-        public Bord(int nummer, List<Menu> menuListe)
+        public Bord(int nummer, int xk, int yk, List<Menu> menuListe)
         {
             bestilling = new List<Menu>();
             menukort = menuListe;
             bordStatus = "Ledig";
             bordNummer = nummer;
+            xkord = xk;
+            ykord = yk;
         }
         //Metode til at ændre status for et bord
         public void ÆndreStatus(string status)

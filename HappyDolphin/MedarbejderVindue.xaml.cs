@@ -23,6 +23,7 @@ namespace HappyDolphin
             InitializeComponent();
             this.restaurant = r;
             BordDropBoks.ItemsSource = restaurant.bordListe;
+            UdfyldBordkort();
         }
 
         private void KøkkenOversigtKnap_Click(object sender, RoutedEventArgs e)
@@ -63,6 +64,7 @@ namespace HappyDolphin
                 if (nuværendebord != null && nuværendebord.bordStatus == "Booket")
                 {
                     nuværendebord.NulstilBord();
+                    UdfyldBordkort();
                     BordDropBoks.Items.Refresh();
                     BordDropBoks.SelectedItem = null;
                 }
@@ -73,6 +75,61 @@ namespace HappyDolphin
             }
             else
                 System.Windows.MessageBox.Show("Bordet har igangværende bestillinger, det kan ikke afregnes endnu", "HappyDolphin");
+        }
+
+        void UdfyldBordkort()
+        {
+            int i = 0;
+            while (i < restaurant.bordListe.Count)
+            {
+                SolidColorBrush farve = new SolidColorBrush();
+                if (restaurant.bordListe[i].bordStatus == "Ledig")
+                {
+                    farve = Brushes.Green;
+                }
+                else
+                {
+                    farve = Brushes.Red;
+                }
+                TextBlock label = new TextBlock
+                {
+                    Text = "" + restaurant.bordListe[i].bordNummer,
+                    Foreground = Brushes.BlanchedAlmond,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
+                };
+                Border rektMedTekst = new Border
+                {
+                    Width = 40,
+                    Height = 50,
+                    Background = farve,
+                    BorderBrush = Brushes.Black,
+                    BorderThickness = new Thickness(2),
+                    Child = label,
+                    Tag = restaurant.bordListe[i]
+                };
+                rektMedTekst.MouseLeftButtonUp += BordKortValgtBord;
+                Canvas.SetLeft(rektMedTekst, restaurant.bordListe[i].xkord);
+                Canvas.SetTop(rektMedTekst, restaurant.bordListe[i].ykord);
+                MedarbejderKort.Children.Add(rektMedTekst);
+                i++;
+            }
+        }
+        //
+        void BordKortValgtBord(object sender, MouseButtonEventArgs e)
+        {
+            Bord valgtbordbord = (Bord)((Border)sender).Tag;
+            if (valgtbordbord.bordStatus != "Booket")
+            {
+                KundeVindue kundeVindue = new KundeVindue(restaurant, valgtbordbord);
+                valgtbordbord.ÆndreStatus("Booket");
+                kundeVindue.Show();
+                this.Close();
+            }
+            else
+            {
+                System.Windows.MessageBox.Show("Bordet er optaget, vælg et ledigt bord","HappyDolphin");
+            }
         }
     }
 }
