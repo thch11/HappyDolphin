@@ -37,6 +37,8 @@ namespace HappyDolphin
             KøkkenListBoxForberedes.Items.Refresh();
         }
 
+        //Thomas
+        //Sender os tilbage til startvinduet, og sender restauranten med. 
         private void LogUdKnap_Click(object sender, RoutedEventArgs e)
         {
             StartVindue startVindue = new StartVindue(restaurant);
@@ -44,6 +46,9 @@ namespace HappyDolphin
             this.Close();
         }
 
+        //Thomas
+        //Vi tjekker om vi har valgt en bestiling i bestillingslisten, og hvis vi har så ændres status på den til at være "Forberedes"
+        //Til sidst opdateres vores UI
         private void BestillingForberedesKnap_Click(object sender, RoutedEventArgs e)
         {
             if(KøkkenListBoxModtaget.SelectedItem != null)
@@ -55,6 +60,9 @@ namespace HappyDolphin
             }
         }
 
+        //Thomas
+        //Vi tjekker om vi har valgt en bestiling i bestillingslisten, og hvis vi har så ændres status på den til at være "Færdig"
+        //Til sidst opdateres vores UI
         private void BestillingKlarKnap_Click(object sender, RoutedEventArgs e)
         {
             if (KøkkenListBoxForberedes.SelectedItem != null)

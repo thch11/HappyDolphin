@@ -5,16 +5,16 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:HappyDolphin"
         mc:Ignorable="d"
-        Title="AdminVindue" Height="450" Width="800">
+        Title="AdminVindue" Height="450" Width="400">
     <Grid>
         <Grid.Background>
             <ImageBrush ImageSource="Images/Background.png" Stretch="Fill"/>
         </Grid.Background>
         <Button x:Name="LogUdKnap" Content="Log Ud" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Background="Transparent" Height="38" Width="48" Click="LogUdKnap_Click"/>
-        <Button x:Name="TilføjBrugerKnap" Content="Tilføj Bruger" HorizontalAlignment="Center" VerticalAlignment="Top" Height="57" Width="180" Margin="0,339,0,0" Background="Transparent" Click="TilføjBrugerKnap_Click"/>
-        <TextBox x:Name="BrugerNavnTekstBoks" HorizontalAlignment="Center" Margin="0,134,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="180" Height="26" Background="Transparent"/>
-        <TextBox x:Name="AdgangskodeTekstBoks" HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Top" Width="180" Height="26" Margin="0,240,0,0" Background="Transparent"/>
-        <Label x:Name="BrugernavnLabel" Content="Brugernavn" HorizontalAlignment="Center" Margin="0,96,0,0" VerticalAlignment="Top"/>
-        <Label x:Name="AdgangskodeLabel" Content="Adgangskode" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <Button x:Name="TilføjBrugerKnap" Content="Tilføj Bruger" HorizontalAlignment="Center" VerticalAlignment="Top" Height="57" Width="180" Margin="0,339,0,0" Background="Transparent" Click="TilføjBrugerKnap_Click" FontSize="20"/>
+        <TextBox x:Name="BrugerNavnTekstBoks" HorizontalAlignment="Center" Margin="0,134,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="180" Height="26" Background="Transparent" FontSize="16"/>
+        <TextBox x:Name="AdgangskodeTekstBoks" HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Top" Width="180" Height="26" Margin="0,240,0,0" Background="Transparent" FontSize="16"/>
+        <Label x:Name="BrugernavnLabel" Content="Brugernavn" HorizontalAlignment="Center" Margin="0,74,0,0" VerticalAlignment="Top" FontSize="20"/>
+        <Label x:Name="AdgangskodeLabel" Content="Adgangskode" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
     </Grid>
 </Window>

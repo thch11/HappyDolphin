@@ -38,6 +38,8 @@ namespace HappyDolphin
             int i = 0;
             int x = 0;
             int y = 25;
+            //Vi har tilføjet at borde skal have koordinater. De er i et 400x350 canvas, så når vi har en x værdi på 400 skal den nulstilles
+            //Og vi rykker en tak ned ved at tælle y op med 100.
             while (i < 15)
             {
                 if (x + i * 80 >= 400)
@@ -63,12 +65,19 @@ namespace HappyDolphin
             bordListe.Add(bord);
         }
 
+        //Thomas & Simon
+        //Vi gemmer ned på vores json fil i appdata.
         public void OpdaterJSON()
         {
+            //Sætter stien til at være i appdata
             string appFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "HappyDolphin", "JSON");
+            //Hvis folderen ikke eksisterer så bliver den oprettet
             Directory.CreateDirectory(appFolder);
+            //Stien til vores fil sættes her
             string loginFilePath = Path.Combine(appFolder, "Login.json");
+            //Vi bruger jsonserializer til at serialisere vores medarbejderlogpå liste her
             string json = JsonSerializer.Serialize(medarbejderLogpå, new JsonSerializerOptions { WriteIndented = true });
+            //Det udskrives til filstien loginFilePath som vi lavede to linjer over. 
             System.IO.File.WriteAllText(loginFilePath, json);
         }
         //Simon
@@ -136,24 +145,35 @@ namespace HappyDolphin
         //og for hver bestilling looper den igennem listen med menu objekter og skriver en tekst til hver af dem.
         public List<StackPanel> OpretStackPanelTilKøkken(string status)
         {
+            //Vi opretter vores liste stackpanels
             List<StackPanel> stackpanelListe = new List<StackPanel>();
             int i = 0;
+            //Vi looper for hver bestilling som restauranten har. 
             while (i < bestillinger.Count)
             {
+                //Hvis bestillingen har status som enten "Modtaget" eller "Forberedes" så opretter vi noget inde i vores stackpanel. 
+                //Ellers looper vi bare videre til næste bestilling og tjekker der.
                 if (bestillinger[i].status == status)
                 {
+                    //Vi opretter moderstackpanelet her
                     StackPanel panel = new StackPanel();
+                    //Sættes til at være vertikalt, så tingene kommer over/under hinanden.
                     panel.Orientation = Orientation.Vertical;
                     panel.Margin = new Thickness(5);
+                    //Vi kobler vores menu objekt på med .Tag her
                     panel.Tag = bestillinger[i];
 
+                    //Vi opretter tekst til bestillingen
                     TextBlock tekst = new TextBlock();
                     tekst.Text = "Bestilling - Bord " + bestillinger[i].bord.bordNummer;
                     tekst.FontWeight = FontWeights.Bold;
                     tekst.FontSize = 18;
 
+                    //Teksten tilføjes til moderpanelet
                     panel.Children.Add(tekst);
 
+                    //For hver enkelt ret i menuen laver vi et loop og opretter et nyt tekst objekt til hver enkelt
+                    //og det tilføjes så også til vores moderstackpanel.
                     int j = 0;
                     while (j < bestillinger[i].bestilling.Count)
                     {
@@ -163,6 +183,7 @@ namespace HappyDolphin
                         panel.Children.Add(beskrivelse);
                         j++;
                     }
+                    //Til sidst er vores stackpanel færdigt, så det kan blive tilføjet til listen
                     stackpanelListe.Add(panel);
                 }
                 i++;

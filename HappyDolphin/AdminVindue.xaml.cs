@@ -24,6 +24,8 @@ namespace HappyDolphin
             this.restaurant = r;
         }
 
+        //Thomas
+        //Sender os tilbage til startvinduet, og sender restauranten med. 
         private void LogUdKnap_Click(object sender, RoutedEventArgs e)
         {
             StartVindue startVindue = new StartVindue(restaurant);
