@@ -27,11 +27,13 @@ namespace HappyDolphin
             xkord = xk;
             ykord = yk;
         }
+
         //Metode til at ændre status for et bord
         public void ÆndreStatus(string status)
         {
             bordStatus = status;
         }
+
         //Metode til at nulstille vores bord
         public void NulstilBord()
         {
@@ -45,14 +47,15 @@ namespace HappyDolphin
             return "Bord " + bordNummer + " - " + bordStatus;
         }
 
+        //Tæller vores regning op og afrunder til 2 decimaler.
         public void OptælRegning()
         {
             regning = Math.Round(regning + RegningSum(),2);
         }
+
         //Thomas
-        //Vi opretter stackpanel objekter som vi fylder ud med to tekster, det er vertikalt
-        //Så de lægger lige over hinanden som et navn og en beskrivelse
-        //Det sender så en liste af stackpanels tilbage til vores GUI, som sætter det ind i vores MenuListBox. 
+        //Kalder vores funktion OpretStackPanel som returnerer en liste med stackpanels.
+        //Det sender så en liste af stackpanels videre til vores GUI, som sætter det ind i vores MenuListBox. 
         public List<StackPanel> FyldMenuGUI()
         {
             List<StackPanel> stackPanelliste = new List<StackPanel>();
@@ -131,37 +134,49 @@ namespace HappyDolphin
         //Opretter et stackpanel med tekst og billeder og returnerer det, så det kan blive tilføjet til listen :)
         public StackPanel OpretStackPanel(Menu menu)
         {
+            //Moderstackpanelet oprettes her. Det sættes til at være horisontalt
             StackPanel panel = new StackPanel();
             panel.Orientation = Orientation.Horizontal;
             panel.Margin = new Thickness(5);
+            //Vores menu objekt kobles på stackpanelet med .Tag
             panel.Tag = menu;
+
+            //Vi opretter endnu et stackpanel til at være inde i det ovenstående stackpanel. 
+            //Dette stackpanel er vertikalt, så vi kan have vores navn på retten øverst, og derefter beskrivelsen lige nedenunder.
 
             StackPanel textPanel = new StackPanel();
             textPanel.Orientation = Orientation.Vertical;
             textPanel.VerticalAlignment = VerticalAlignment.Center;
 
+
             TextBlock tekst = new TextBlock();
+            //Hvis prisen på en ret ikke er 0, så er det en faktisk ret, vi har oprettet vores menukategorier som menu objekter
+            //Hvor at vi blot har sat prisen til at være 0. 
             if (menu.pris != 0)
             {
                 tekst.Text = menu.navn + " - " + menu.pris + ",-";
             }
             else
             {
+                //Hvis prisen er 0 så bliver teksten skrevet ud med fed.
                 tekst.Text = menu.navn;
                 tekst.FontWeight = FontWeights.Bold;
             }
             tekst.VerticalAlignment = VerticalAlignment.Center;
             tekst.FontSize = 14;
 
+            //Beskrivelsen af retten tilføjes her
             TextBlock beskrivelse = new TextBlock();
             beskrivelse.Text = menu.beskrivelse;
             beskrivelse.VerticalAlignment = VerticalAlignment.Center;
             beskrivelse.FontSize = 10;
 
+            //Alle elementer tilføjes til vores originale stackpanel, så det nu både har en tekst med navn og beskrivelse. 
             textPanel.Children.Add(tekst);
             textPanel.Children.Add(beskrivelse);
             panel.Children.Add(textPanel);
 
+            //Vi opretter to billeder som vi tilføjer til vores moderstackpanel, hvis retten er vegetarisk eller uden fisk.
             if (menu.vegetarisk == true && menu.pris != 0 && menu.drikkevarer == false)
             {
                 Image billede = new Image();
@@ -184,6 +199,7 @@ namespace HappyDolphin
                 panel.Children.Add(billede);
             }
 
+            //Moderpanelet returneres så det kan tilføjes til en liste.
             return panel;
         }
     }

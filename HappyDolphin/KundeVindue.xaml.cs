@@ -43,14 +43,15 @@ namespace HappyDolphin
         //De valgte ting vises i bestillingen til højre, og prisen opdateres løbende. 
         private void MenuListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            //Først tjekker vi om vi har valgt en ting på listen
             if (MenuListBox.SelectedItem != null)
             {
                 StackPanel selectedItem = (StackPanel)MenuListBox.SelectedItem;
                 Menu valgtTing = (Menu)selectedItem.Tag;
+                //Derefter sikrer vi os at det ikke er en menu kategori ved at tjekke om prisen er anderledes end 0.
+                //Hvis prisen ikke er 0 så bliver retten tilføjet til bestillingen.
                 if (valgtTing.pris != 0)
                 {
-                    //StackPanel selectedItem = (StackPanel)MenuListBox.SelectedItem;
-                    //Menu valgtTing = (Menu)selectedItem.Tag;
                     bord.bestilling.Add(valgtTing);
                     BestillingLabel.Content = BestillingLabel.Content + valgtTing.beskrivelse + Environment.NewLine;
                     PrisLabel.Content = "Pris: " + bord.RegningSum();
@@ -59,37 +60,55 @@ namespace HappyDolphin
             }
         }
 
+        //Simon
+        //Sorterer vores menu, så den kun viser de retter der er uden fisk.
         private void UdenFiskKnap_Click(object sender, RoutedEventArgs e)
         {
             MenuListBox.ItemsSource = bord.MenuUdenFisk();
             MenuListBox.Items.Refresh();
         }
 
+        //Simon
+        //Sorterer vores menu, så den kun viser de retter der er vegetariske.
         private void VegetariskKnap_Click(object sender, RoutedEventArgs e)
         {
             MenuListBox.ItemsSource = bord.MenuVegetarisk();
             MenuListBox.Items.Refresh();
         }
 
+        //Simon
+        //Sorterer vores menu, så den igen viser hele vores menu.
         private void HeleMenuKnap_Click(object sender, RoutedEventArgs e)
         {
             MenuListBox.ItemsSource = bord.FyldMenuGUI();
             MenuListBox.Items.Refresh();
         }
 
+        //Simon
+        //Sorterer vores menu, så den kun viser drikkevarer.
         private void DrikkevarerKnap_Click(object sender, RoutedEventArgs e)
         {
             MenuListBox.ItemsSource= bord.MenuDrikkevarer();
             MenuListBox.Items.Refresh();
         }
+
+        //Thomas
         private void BestilKnap_Click(object sender, RoutedEventArgs e)
         {
+            //Når der trykkes bestil oprettes der et nyt bestillings objekt med listen af menu objekter og det tilhørende bord objekt. 
+            //Det tilføjes til listen af bestillinger i restauranten.
             restaurant.bestillinger.Add(new Bestilling(bord.bestilling, bord));
+            //regning bliver talt op
             bord.OptælRegning();
+            //Bordet sletter sin nuværende bestilling
             bord.bestilling.Clear();
+            //Det label der har udskrivet vores nuværende bestilling nulstilles
             BestillingLabel.Content = "";
+            //Prisen på vores bestilling genudregnes, men da den lige er blevet tømt, vil den være 0.
             PrisLabel.Content = "Pris: " + bord.RegningSum();
+            //Vi skriver en besked til brugeren med hvad de har bestilt
             System.Windows.MessageBox.Show(restaurant.KvitteringBesked());
+            //Vi opdaterer regningen, så kunden kan se deres regning løbende.
             BordRegning.Content = "Din regning: " + bord.regning + ",-";
         }
     }
