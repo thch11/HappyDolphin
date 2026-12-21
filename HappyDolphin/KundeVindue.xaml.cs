@@ -95,21 +95,28 @@ namespace HappyDolphin
         //Thomas
         private void BestilKnap_Click(object sender, RoutedEventArgs e)
         {
-            //Når der trykkes bestil oprettes der et nyt bestillings objekt med listen af menu objekter og det tilhørende bord objekt. 
-            //Det tilføjes til listen af bestillinger i restauranten.
-            restaurant.bestillinger.Add(new Bestilling(bord.bestilling, bord));
-            //regning bliver talt op
-            bord.OptælRegning();
-            //Bordet sletter sin nuværende bestilling
-            bord.bestilling.Clear();
-            //Det label der har udskrivet vores nuværende bestilling nulstilles
-            BestillingLabel.Content = "";
-            //Prisen på vores bestilling genudregnes, men da den lige er blevet tømt, vil den være 0.
-            PrisLabel.Content = "Pris: " + bord.RegningSum();
-            //Vi skriver en besked til brugeren med hvad de har bestilt
-            System.Windows.MessageBox.Show(restaurant.KvitteringBesked());
-            //Vi opdaterer regningen, så kunden kan se deres regning løbende.
-            BordRegning.Content = "Din regning: " + bord.regning + ",-";
+            if (bord.bestilling.Count != 0)
+            {
+                //Når der trykkes bestil oprettes der et nyt bestillings objekt med listen af menu objekter og det tilhørende bord objekt. 
+                //Det tilføjes til listen af bestillinger i restauranten.
+                restaurant.bestillinger.Add(new Bestilling(bord.bestilling, bord));
+                //regning bliver talt op
+                bord.OptælRegning();
+                //Bordet sletter sin nuværende bestilling
+                bord.bestilling.Clear();
+                //Det label der har udskrivet vores nuværende bestilling nulstilles
+                BestillingLabel.Content = "";
+                //Prisen på vores bestilling genudregnes, men da den lige er blevet tømt, vil den være 0.
+                PrisLabel.Content = "Pris: " + bord.RegningSum();
+                //Vi skriver en besked til brugeren med hvad de har bestilt
+                System.Windows.MessageBox.Show(restaurant.KvitteringBesked(),"HappyDolphin");
+                //Vi opdaterer regningen, så kunden kan se deres regning løbende.
+                BordRegning.Content = "Din regning: " + bord.regning + ",-";
+            }
+            else
+            {
+                System.Windows.MessageBox.Show("Du skal tilføje til bestilling","HappyDolphin");
+            }
         }
     }
 }
