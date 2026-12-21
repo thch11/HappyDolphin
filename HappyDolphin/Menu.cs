@@ -17,5 +17,10 @@ namespace HappyDolphin
         {
 
         }
+
+        public override string ToString()
+        {
+            return beskrivelse;
+        }
     }
 }
