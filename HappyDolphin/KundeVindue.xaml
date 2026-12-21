@@ -30,7 +30,6 @@
         <Button x:Name="AfslutBordKnap" Content="Afslut Bord" HorizontalAlignment="Left" Margin="708,10,0,0" VerticalAlignment="Top" Background="Transparent" Height="19" Width="82" Click="AfslutBordKnap_Click"/>
         <Label x:Name="BordPladsLabel" Content="" HorizontalAlignment="Left" Margin="643,7,0,0" VerticalAlignment="Top"/>
         <ListBox x:Name="MenuListBox" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="10,38,233,10" Background="Transparent" SelectionChanged="MenuListBox_SelectionChanged"/>
-        <Label x:Name="BestillingLabel" Content="" HorizontalAlignment="Left" Margin="589,38,0,0" VerticalAlignment="Top" Height="274" Width="201"/>
         <Label x:Name="PrisLabel" Content="" HorizontalAlignment="Left" Margin="708,317,0,0" VerticalAlignment="Top" Width="79"/>
         <Button x:Name="BestilKnap" Content="Bestil" HorizontalAlignment="Left" Margin="586,348,0,0" VerticalAlignment="Top" Height="48" Width="201" Background="Transparent" FontSize="20" Click="BestilKnap_Click"/>
         <Button x:Name="UdenFiskKnap" Content="Uden Fisk" HorizontalAlignment="Left" Margin="89,10,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.813,-1.049" Background="Transparent" Click="UdenFiskKnap_Click"/>
@@ -40,6 +39,7 @@
         <Label Content="Vegetarisk" HorizontalAlignment="Left" Margin="338,7,0,0" VerticalAlignment="Top" Width="86"/>
         <Label Content="Uden fisk" HorizontalAlignment="Left" Margin="454,7,0,0" VerticalAlignment="Top" Width="86"/>
         <Label x:Name="BordRegning" Content="" HorizontalAlignment="Left" Margin="530,7,0,0" VerticalAlignment="Top"/>
+        <ListBox x:Name="BestillingListBox" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="586,38,13,104" Background="Transparent" SelectionChanged="BestillingListBox_SelectionChanged"/>
 
     </Grid>
 </Window>

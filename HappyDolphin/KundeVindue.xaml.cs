@@ -27,7 +27,7 @@ namespace HappyDolphin
             this.restaurant = r;
 
             MenuListBox.ItemsSource = bord.FyldMenuGUI();
-            BestillingLabel.Content = "";
+            BestillingListBox.ItemsSource = bord.bestilling;
             PrisLabel.Content = "Pris: " + bord.RegningSum();
             BordRegning.Content = "Din regning: " + bord.regning;
         }
@@ -53,7 +53,7 @@ namespace HappyDolphin
                 if (valgtTing.pris != 0)
                 {
                     bord.bestilling.Add(valgtTing);
-                    BestillingLabel.Content = BestillingLabel.Content + valgtTing.beskrivelse + Environment.NewLine;
+                    BestillingListBox.Items.Refresh();
                     PrisLabel.Content = "Pris: " + bord.RegningSum();
                     MenuListBox.SelectedIndex = -1;
                 }
@@ -88,7 +88,7 @@ namespace HappyDolphin
         //Sorterer vores menu, så den kun viser drikkevarer.
         private void DrikkevarerKnap_Click(object sender, RoutedEventArgs e)
         {
-            MenuListBox.ItemsSource= bord.MenuDrikkevarer();
+            MenuListBox.ItemsSource = bord.MenuDrikkevarer();
             MenuListBox.Items.Refresh();
         }
 
@@ -104,18 +104,36 @@ namespace HappyDolphin
                 bord.OptælRegning();
                 //Bordet sletter sin nuværende bestilling
                 bord.bestilling.Clear();
-                //Det label der har udskrivet vores nuværende bestilling nulstilles
-                BestillingLabel.Content = "";
+                //Listboksen der viser vores bestilling refreshes, så den nu også er tom.
+                BestillingListBox.Items.Refresh();
                 //Prisen på vores bestilling genudregnes, men da den lige er blevet tømt, vil den være 0.
                 PrisLabel.Content = "Pris: " + bord.RegningSum();
                 //Vi skriver en besked til brugeren med hvad de har bestilt
-                System.Windows.MessageBox.Show(restaurant.KvitteringBesked(),"HappyDolphin");
+                System.Windows.MessageBox.Show(restaurant.KvitteringBesked(), "HappyDolphin");
                 //Vi opdaterer regningen, så kunden kan se deres regning løbende.
                 BordRegning.Content = "Din regning: " + bord.regning + ",-";
             }
             else
             {
-                System.Windows.MessageBox.Show("Du skal tilføje til bestilling","HappyDolphin");
+                System.Windows.MessageBox.Show("Du skal tilføje til bestilling", "HappyDolphin");
+            }
+        }
+
+        private void BestillingListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (BestillingListBox.SelectedItem != null)
+            {
+                //Vi gemmer vores valgte menu objekt i en variabel valgtTing
+                Menu valgtTing = (Menu)BestillingListBox.SelectedItem;
+                
+                //Vi fjerner det valgte menuobjekt fra bestillingen
+                bord.bestilling.Remove(valgtTing);
+                //Vi opdaterer UI
+                BestillingListBox.Items.Refresh();
+                //Vi viser den nye pris
+                PrisLabel.Content = "Pris: " + bord.RegningSum();
+                //Vi unselecter vores listbox.
+                BestillingListBox.SelectedIndex = -1;
             }
         }
     }
